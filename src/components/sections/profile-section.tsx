@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Briefcase, Mail, MapPin, UserCircle, Phone, Linkedin, Github } from 'lucide-react';
+import { Briefcase, Mail, MapPin, UserCircle, Linkedin, Github } from 'lucide-react';
 
 const userProfile = {
   name: 'Varad Mishra',
@@ -9,10 +9,9 @@ const userProfile = {
   imageUrl: 'https://ceoworld.biz/wp-content/uploads/2020/01/Teenage-boy-checking-programming-code.jpg',
   imageHint: 'professional portrait',
   email: 'varadmishra0411@gmail.com',
-  phone: '+91 9236183883',
   location: 'Jhansi, UP',
-  linkedin: 'https://www.linkedin.com/in/varadmishra/', // Placeholder, replace with actual link if available
-  github: 'https://github.com/varadmishra', // Placeholder, replace with actual link if available
+  linkedin: '',
+  github: 'https://github.com/Varad4',
   skills: ['Java', 'C++', 'Python', 'JavaScript', 'HTML', 'CSS', 'Spring MVC', 'SQL', 'MySQL', 'MongoDB', 'Postgres', 'AWS', 'Google Cloud', 'Figma', 'WordPress', 'Canva'],
 };
 
@@ -54,17 +53,15 @@ export default function ProfileSection() {
                     <a href={`mailto:${userProfile.email}`} className="hover:underline">{userProfile.email}</a>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Phone className="h-5 w-5 text-primary" />
-                    <span>{userProfile.phone}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
                     <MapPin className="h-5 w-5 text-primary" />
                     <span>{userProfile.location}</span>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <Linkedin className="h-5 w-5 text-primary" />
-                    <a href={userProfile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">LinkedIn</a>
-                  </div>
+                  {userProfile.linkedin && (
+                    <div className="flex items-center gap-3">
+                      <Linkedin className="h-5 w-5 text-primary" />
+                      <a href={userProfile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">LinkedIn</a>
+                    </div>
+                  )}
                   <div className="flex items-center gap-3">
                     <Github className="h-5 w-5 text-primary" />
                     <a href={userProfile.github} target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
